@@ -128,7 +128,7 @@ class UIManager {
     summaryCard.innerHTML = `
       <!-- Anillo de progreso central SVG -->
       <div class="calories-progress-container">
-        <svg class="progress-ring-svg" width="160" height="160">
+        <svg class="progress-ring-svg" viewBox="0 0 160 160" width="160" height="160">
           <circle class="progress-ring-circle-bg" cx="80" cy="80" r="70" />
           <circle class="progress-ring-circle ${isKcalExceeded ? 'exceeded' : ''}" 
                   cx="80" cy="80" r="70" 

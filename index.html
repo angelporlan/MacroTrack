@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>MacroTrack | Dieta & Macros</title>
+  
+  <!-- PWA Meta Tags -->
+  <meta name="theme-color" content="#1a0a2a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MacroTrack">
+  <link rel="apple-touch-icon" href="icons/icon-192.svg">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos Principales -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- App Wrapper -->
+  <div class="app-wrapper">
+    <!-- Header Fijo -->
+    <header class="app-header">
+      <div class="header-content">
+        <div class="brand">
+          <div class="brand-logo">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+          </div>
+          <h1>MacroTrack</h1>
+        </div>
+        <div class="status-indicator">
+          <span class="status-dot"></span>
+          <span class="status-text">Definición</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenedor Principal de Vistas (SPA) -->
+    <main id="app-container" class="app-container">
+      <!-- El contenido dinámico se inyectará aquí desde js/ui.js -->
+      <div class="view-loading">
+        <div class="spinner"></div>
+      </div>
+    </main>
+
+    <!-- Barra de Navegación Inferior (Bottom Nav) -->
+    <nav class="bottom-nav">
+      <button class="nav-tab active" data-view="dashboard" id="nav-dashboard">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="9" />
+          <rect x="14" y="3" width="7" height="5" />
+          <rect x="14" y="12" width="7" height="9" />
+          <rect x="3" y="16" width="7" height="5" />
+        </svg>
+        <span>Diario</span>
+      </button>
+      <button class="nav-tab" data-view="library" id="nav-library">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+        </svg>
+        <span>Biblioteca</span>
+      </button>
+      <button class="nav-tab" data-view="settings" id="nav-settings">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+        <span>Objetivos</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MODALES (NATIVE DIALOGS) ==================== -->
+
+  <!-- 1. Modal: Añadir Alimento a Biblioteca -->
+  <dialog id="modal-add-food" class="modal-dialog">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2>Nuevo Alimento</h2>
+        <button class="btn-close-modal" aria-label="Cerrar">&times;</button>
+      </header>
+      <form id="form-add-food" method="dialog" class="modal-form">
+        <input type="hidden" id="food-edit-id" value="">
+        <div class="form-group">
+          <label for="food-name">Nombre del Alimento</label>
+          <input type="text" id="food-name" required placeholder="Ej: Pechuga de Pollo" autocomplete="off">
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="food-kcal">Kcal <span class="label-info">(por 100g)</span></label>
+            <input type="number" id="food-kcal" required min="0" max="900" placeholder="0">
+          </div>
+          <div class="form-group">
+            <label for="food-protein">Proteínas <span class="label-info">(g/100g)</span></label>
+            <input type="number" id="food-protein" required min="0" max="100" step="0.1" placeholder="0.0">
+          </div>
+          <div class="form-group">
+            <label for="food-carbs">Carbohidratos <span class="label-info">(g/100g)</span></label>
+            <input type="number" id="food-carbs" required min="0" max="100" step="0.1" placeholder="0.0">
+          </div>
+          <div class="form-group">
+            <label for="food-fat">Grasas <span class="label-info">(g/100g)</span></label>
+            <input type="number" id="food-fat" required min="0" max="100" step="0.1" placeholder="0.0">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="food-sodium">Sodio <span class="label-info">(mg/100g - Opcional)</span></label>
+          <input type="number" id="food-sodium" min="0" max="10000" placeholder="0">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary btn-cancel">Cancelar</button>
+          <button type="submit" class="btn-primary" id="btn-save-food">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- 2. Modal: Crear/Editar Comida Reutilizable -->
+  <dialog id="modal-create-meal" class="modal-dialog">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2 id="meal-modal-title">Crear Comida</h2>
+        <button class="btn-close-modal" aria-label="Cerrar">&times;</button>
+      </header>
+      <form id="form-create-meal" method="dialog" class="modal-form">
+        <input type="hidden" id="meal-edit-id" value="">
+        <div class="form-group">
+          <label for="meal-name">Nombre de la Comida</label>
+          <input type="text" id="meal-name" required placeholder="Ej: Super Batido Proteico" autocomplete="off">
+        </div>
+
+        <div class="ingredients-section">
+          <h3>Ingredientes de la Comida</h3>
+          <div id="meal-ingredients-list" class="ingredients-list">
+            <!-- Se inyectarán dinámicamente filas de ingredientes -->
+          </div>
+          
+          <div class="add-ingredient-selector">
+            <label for="ingredient-select">Añadir Alimento</label>
+            <div class="select-row">
+              <select id="ingredient-select">
+                <option value="" disabled selected>Selecciona un alimento...</option>
+              </select>
+              <button type="button" id="btn-add-ingredient-row" class="btn-icon-primary">
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resumen de macros de la comida en tiempo real -->
+        <div class="meal-macros-preview">
+          <div class="preview-title">Macros Totales de la Comida:</div>
+          <div class="preview-grid">
+            <div class="preview-macro">
+              <span class="macro-val" id="meal-preview-kcal">0</span>
+              <span class="macro-lbl">kcal</span>
+            </div>
+            <div class="preview-macro">
+              <span class="macro-val" id="meal-preview-protein">0g</span>
+              <span class="macro-lbl">Prot</span>
+            </div>
+            <div class="preview-macro">
+              <span class="macro-val" id="meal-preview-carbs">0g</span>
+              <span class="macro-lbl">Carb</span>
+            </div>
+            <div class="preview-macro">
+              <span class="macro-val" id="meal-preview-fat">0g</span>
+              <span class="macro-lbl">Grasa</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary btn-cancel">Cancelar</button>
+          <button type="submit" class="btn-primary">Crear Comida</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- 3. Modal: Registrar Ingesta en el Diario (Añadir Alimento/Comida al día) -->
+  <dialog id="modal-add-log" class="modal-dialog">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2 id="log-modal-title">Registrar Ingesta</h2>
+        <button class="btn-close-modal" aria-label="Cerrar">&times;</button>
+      </header>
+      <form id="form-add-log" method="dialog" class="modal-form">
+        <!-- IDs ocultos para saber qué registramos -->
+        <input type="hidden" id="log-item-id" value="">
+        <input type="hidden" id="log-item-type" value=""> <!-- 'food' o 'meal' -->
+
+        <div class="log-item-summary-card">
+          <div id="log-item-name" class="log-item-name">Nombre de Alimento</div>
+          <div id="log-item-detail" class="log-item-detail">Valores base</div>
+        </div>
+
+        <div class="form-group">
+          <label for="log-meal-slot">Comida / Momento del Día</label>
+          <select id="log-meal-slot" required>
+            <option value="Comida 1">Comida 1 (Desayuno)</option>
+            <option value="Comida 2">Comida 2 (Media Mañana)</option>
+            <option value="Comida 3">Comida 3 (Almuerzo)</option>
+            <option value="Comida 4">Comida 4 (Merienda)</option>
+            <option value="Comida 5">Comida 5 (Cena / Postre)</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="log-grams-container">
+          <label for="log-grams">Cantidad a consumir <span class="label-info">(en gramos)</span></label>
+          <input type="number" id="log-grams" required min="1" max="5000" placeholder="Ej: 150">
+        </div>
+
+        <!-- Previsualización interactiva de macros por gramos -->
+        <div class="meal-macros-preview">
+          <div class="preview-title">Consumo Calculado:</div>
+          <div class="preview-grid">
+            <div class="preview-macro">
+              <span class="macro-val" id="log-preview-kcal">0</span>
+              <span class="macro-lbl">kcal</span>
+            </div>
+            <div class="preview-macro">
+              <span class="macro-val" id="log-preview-protein">0g</span>
+              <span class="macro-lbl">Prot</span>
+            </div>
+            <div class="preview-macro">
+              <span class="macro-val" id="log-preview-carbs">0g</span>
+              <span class="macro-lbl">Carb</span>
+            </div>
+            <div class="preview-macro">
+              <span class="macro-val" id="log-preview-fat">0g</span>
+              <span class="macro-lbl">Grasa</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary btn-cancel">Cancelar</button>
+          <button type="submit" class="btn-primary">Añadir al Diario</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- 4. Modal: Editar Gramos de Registro Existente en Diario -->
+  <dialog id="modal-edit-log" class="modal-dialog">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2>Editar Cantidad</h2>
+        <button class="btn-close-modal" aria-label="Cerrar">&times;</button>
+      </header>
+      <form id="form-edit-log" method="dialog" class="modal-form">
+        <input type="hidden" id="edit-log-entry-id" value="">
+        
+        <div class="log-item-summary-card">
+          <div id="edit-log-name" class="log-item-name">Nombre de Registro</div>
+          <div id="edit-log-detail" class="log-item-detail">Base info</div>
+        </div>
+
+        <div class="form-group">
+          <label for="edit-log-grams">Nueva Cantidad <span class="label-info">(en gramos)</span></label>
+          <input type="number" id="edit-log-grams" required min="1" max="5000" placeholder="Ej: 150">
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary btn-cancel">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar Cambios</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Enlace a Scripts de App como Módulos -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <!-- Fondo con gradiente elegante -->
+  <rect width="192" height="192" rx="42" fill="url(#bg-grad)" />
+  
+  <!-- Anillo de progreso de Kcal en morado sutil -->
+  <circle cx="96" cy="96" r="48" fill="none" stroke="rgba(142, 68, 173, 0.2)" stroke-width="8" />
+  
+  <!-- Arco de macros completados en verde esmeralda con brillo neon -->
+  <path d="M96 48 A 48 48 0 1 1 48 96" fill="none" stroke="#2ecc71" stroke-width="8" stroke-linecap="round" filter="url(#glow)" />
+  
+  <!-- Nodo central con degradado morado-verde -->
+  <circle cx="96" cy="96" r="26" fill="url(#core-grad)" />
+  
+  <!-- Checkmark de precisión blanco en el centro -->
+  <path d="M86 96 L 93 103 L 107 89" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+  
+  <defs>
+    <!-- Gradiente de fondo ultra-oscuro morado -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a0a3f" />
+      <stop offset="100%" stop-color="#0a0314" />
+    </linearGradient>
+    
+    <!-- Gradiente del núcleo central -->
+    <linearGradient id="core-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c4dff" />
+      <stop offset="100%" stop-color="#2ecc71" />
+    </linearGradient>
+    
+    <!-- Filtro de brillo de neón esmeralda -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+</svg>

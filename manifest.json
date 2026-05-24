@@ -1,0 +1,31 @@
+{
+  "name": "MacroTrack - Control de Dieta y Macros",
+  "short_name": "MacroTrack",
+  "description": "Calculadora y diario de macros diario optimizado para definición muscular y fitness.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0a0314",
+  "theme_color": "#1a0a2a",
+  "orientation": "portrait-primary",
+  "categories": ["utilities", "health", "fitness"],
+  "icons": [
+    {
+      "src": "icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable.svg",
+      "sizes": "196x196",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
